@@ -73,11 +73,17 @@ if(regex.test(msg)) reasons.push(reason);
 });
 
 // Buscar enlaces en el mensaje
-links=msg.match(/\b(?:https?:\/\/|www\.|bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly|ow\.ly|rebrand\.ly|shorturl\.at)[^\s<>"']*/gi)||[];
+const links = msg.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
 
-const shortened=[
-"bit.ly","tinyurl.com","t.co","is.gd",
-"cutt.ly","ow.ly","rebrand.ly","shorturl.at"
+const shortened = [
+"bit.ly",
+"tinyurl.com",
+"t.co",
+"is.gd",
+"cutt.ly",
+"ow.ly",
+"rebrand.ly",
+"shorturl.at"
 ];
 
 links.forEach(link=>{
